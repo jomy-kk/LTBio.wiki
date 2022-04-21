@@ -1,0 +1,41 @@
+A Biosignal is a set of timeseries/channels measuring a biological variable. It is an **abstract** class, meaning objects cannot be instantiated from it. Each Biosginal has a type corresponding to its acquisition modality. Types are:
+
+* Electrocardiography (ECG) [[See Class](404)]
+* Electromyography (EMG) [[See Class](404)]
+* Accelerometry (ACC) [[See Class](404)]
+
+These types, each codified in their own class, inherit the properties and general behavior from Biosignal. Hence you will always have objects of these classes.
+
+#### Properties
+
+Any type of Biosignal has the following properties:
+
+* 1+ channel names (in strings)
+* 1 acquisition location (in BodyLocation)
+* 1 patient (in Patient)
+* 1 source (in BiosignalSource)
+* 1 name (in string) - optional
+
+
+### Getters and Setters
+
+You can only reset the name after instantiation of any type of Biosignal. Other getter available are:
+
+* `channel_names` gets the labels of the channels;
+* `acquisition_location` gets the body location where the biosignal was acquired;
+* `source` gets the source where the Biosignal was acquired (hospital, device, etc.);
+* `patient_code` gets the code of the patient whose the biosignal belongs;
+* `patient_coditions` gets the information about the medical conditions the patient has.
+
+
+### Operations
+
+#### Concatenation
+
+`biosignal3 = biosignal1 + biosignal2` concatenates the beginning of all channels of `biosignal2` to the end of `biosignal1`, and stores it in `biosignal3`.
+
+`biosignal1 += biosignal2` concatenates the beginning of all channels of `biosignal2` to the end of `biosignal1`, and stores it in `biosignal1`.
+
+#### Slicing
+
+`biosignal2 = biosignal1['2022-01-01 12:00' : '2022-01-01 13:30']` gets the slice of all channels of `biosignal1` from 12 AM to 1:30 PM, and stores it in `biosignal2`.
