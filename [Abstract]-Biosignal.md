@@ -22,10 +22,12 @@ Any type of Biosignal has the following properties:
 You can only reset the name after instantiation of any type of Biosignal. Other getter available are:
 
 * `channel_names` gets the labels of the channels;
+* `n_channels` gets the number of channels;
 * `acquisition_location` gets the body location where the biosignal was acquired;
 * `source` gets the source where the Biosignal was acquired (hospital, device, etc.);
 * `patient_code` gets the code of the patient whose the biosignal belongs;
-* `patient_coditions` gets the information about the medical conditions the patient has.
+* `patient_coditions` gets the information about the medical conditions the patient has;
+* `type` gets the biosignal modality.
 
 Due to privacy-by-design, you cannot access any other patient information.
 
@@ -42,7 +44,21 @@ Due to privacy-by-design, you cannot access any other patient information.
 
 `biosignal2 = biosignal1['2022-01-01 12:00' : '2022-01-01 13:30']` gets the slice of all channels of `biosignal1` from 12 AM to 1:30 PM, and stores it in `biosignal2`.
 
-
-### Filtering
+#### Filtering
 
 The method `filter(Filter f)` applies a designed filter `f` to all channels of a biosignal. [See class [Filter](404)]
+
+
+### Print
+
+You can print a description of a Biosignal to know what is inside using `print(biosignal1)`. Something similar to this will propmt:
+
+```
+Name: My Biosignal I collected the other day
+Type: ECG
+Number of channels: 3
+Source: vEEG from Hospital de Santa Maria
+Patient: #53 (Epilepsy)
+Day: 09-01-2022
+Total recording hours: 5142 h
+```
