@@ -39,3 +39,8 @@ You can only reset the name after instantiation of any type of Biosignal. Other 
 #### Slicing
 
 `biosignal2 = biosignal1['2022-01-01 12:00' : '2022-01-01 13:30']` gets the slice of all channels of `biosignal1` from 12 AM to 1:30 PM, and stores it in `biosignal2`.
+
+
+### Filtering
+
+The method `filter(Filter f)` applies a designed filter `f` to all channels of a biosignal. [See class [Filter](404)]
