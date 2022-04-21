@@ -6,7 +6,7 @@ A Biosignal is a set of timeseries/channels measuring a biological variable. It 
 
 These types, each codified in their own class, inherit the properties and general behavior from Biosignal. Hence you will always have objects of these classes.
 
-#### Properties
+### Properties
 
 Any type of Biosignal has the following properties:
 
