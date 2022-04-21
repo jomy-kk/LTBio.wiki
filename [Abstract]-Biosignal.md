@@ -27,6 +27,8 @@ You can only reset the name after instantiation of any type of Biosignal. Other 
 * `patient_code` gets the code of the patient whose the biosignal belongs;
 * `patient_coditions` gets the information about the medical conditions the patient has.
 
+Due to privacy-by-design, you cannot access any other patient information.
+
 
 ### Operations
 
