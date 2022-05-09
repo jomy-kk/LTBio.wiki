@@ -1,4 +1,4 @@
-A Biosignal is a set of channels measuring a biological variable. Each channel is represented by a [Timeseries](https://github.com/jomy-kk/IT-PreEpiSeizures/wiki/%5BClass%5D-Timeseries). It is an **abstract** class, meaning objects cannot be instantiated from it. Each Biosginal has a type corresponding to its acquisition modality. Types are:
+A Biosignal is a set of channels measuring a biological variable. Each channel is represented by a [Timeseries](Timeseries). It is an **abstract** class, meaning objects cannot be instantiated from it. Each Biosginal has a type corresponding to its acquisition modality. Types are:
 
 * Electrocardiography (ECG) [[See Class](404)]
 * Electromyography (EMG) [[See Class](404)]
