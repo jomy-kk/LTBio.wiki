@@ -68,7 +68,7 @@ To get the number of samples defined in all the domain of the Timeseries, use `l
 
 `ts2 = ts1['2022-01-01 12:00' : '2022-01-01 13:30']` gets the slice of `ts1` from 12 AM to 1:30 PM, and stores it in `ts2`.
 
-`ts2 = ts1[datetime(2022, 1, 1, 12) : datetime(2022, 1, 2, 13, 30), ...]` returns the same.
+`ts2 = ts1[datetime(2022, 1, 1, 12) : datetime(2022, 1, 2, 13, 30)]` returns the same.
 
 > Raises **Index Error** when the interval given is out of boundaries.
 
