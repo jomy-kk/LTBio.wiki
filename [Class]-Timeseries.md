@@ -21,8 +21,12 @@ ts = Timeseries([segment1, ], sampling_frequency=64.0, units=Unit.V)
 #### Example 2: Instantiate a dicontiguous Timeseries
 
 ```
-ts = Timeseries([segment1, segment2, ], ordered=True, sampling_frequency=64.0, units=Unit.V)  # if the Segments are timely ordered 
-ts = Timeseries([segment1, segment2, ], ordered=False, sampling_frequency=64.0, units=Unit.V)  # if they are not 
+ts = Timeseries([segment1, segment2, ], ordered=True, sampling_frequency=64.0, units=Unit.V)
+```
+
+If the Segments are not timely ordered, give `ordered=False`:
+```
+ts = Timeseries([segment1, segment2, ], ordered=False, sampling_frequency=64.0, units=Unit.V)
 ```
 
 > You don't need to worry about what a Segment is, since it is an internal class of Timeseries. In fact, once you instantiate a Timeseries there's no need to remember about its Segments again. So, in practice, you only need to understand Segments if you are instantiating your own Biosignals and need to provide the Timeseries directly; not when reading Biosignals from files or fetching from a Database. If that is the case, learn [how to instantiate a Segment](404).
