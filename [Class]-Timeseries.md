@@ -1,4 +1,8 @@
-A Timeseries is an ordered sequence of samples with some associated properties. A Timeseries can be contiguous or discontiguous in time, i.e., all samples might have been acquired with no interruptions or not. If they were acquired discontiguously, then the samples acquired in each of those time intervals is called a [Segment](404). 
+A Timeseries is an ordered sequence of samples with some associated properties. A Timeseries can be contiguous or discontiguous in time, i.e., all samples might have been acquired with no interruptions or not. If they were acquired discontiguously, then the samples acquired in each of those time intervals are called [Segments](404). 
+
+Look at the example below with three discontiguous Segments, where there were interruptions in the acquisition:
+
+![image](https://user-images.githubusercontent.com/25588495/167423270-fe219832-d2aa-4c31-a588-ecd090303f1f.png)
 
 ### How to instantiate a Timeseries
 
