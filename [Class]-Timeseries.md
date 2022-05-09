@@ -2,7 +2,7 @@ A Timeseries is an ordered sequence of samples with some associated properties. 
 
 Look at the example below with three discontiguous Segments, where there were interruptions in the acquisition:
 
-![image](https://user-images.githubusercontent.com/25588495/167423270-fe219832-d2aa-4c31-a588-ecd090303f1f.png)
+![contiguous_discontiguous_timeseries](https://user-images.githubusercontent.com/25588495/167453442-b23f7e5a-e177-4530-9f88-91c6820824bf.png)
 
 ### How to instantiate a Timeseries
 
