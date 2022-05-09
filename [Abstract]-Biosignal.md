@@ -1,4 +1,4 @@
-A Biosignal is a set of channels measuring a biological variable. Each channel is represented by a <a href=[Class] Timeseires>Timeseries</a>. It is an **abstract** class, meaning objects cannot be instantiated from it. Each Biosginal has a type corresponding to its acquisition modality. Types are:
+A Biosignal is a set of channels measuring a biological variable. Each channel is represented by a <a href="[Class] Timeseires">Timeseries</a>. It is an **abstract** class, meaning objects cannot be instantiated from it. Each Biosginal has a type corresponding to its acquisition modality. Types are:
 
 * Electrocardiography (ECG) [[See Class](404)]
 * Electromyography (EMG) [[See Class](404)]
