@@ -23,7 +23,7 @@ Give the path where the files are located and specify the source (in <a href="[C
 ```
 biosignal = ECG("path_to_files", HSM)
 ```
-Here, <a href="[BiosignalSource] HSM">HSM</a> represents "Hospital de Santa Maria" 🏥, which is the source of where we acquired some of our biosignals! But you can choose from a variety of biosignal sources like other Portuguese hospitals , Bitalino devices, and ScientISST SENSE boards. If your biosignals don't come from one of these sources, you can even <a href="404">create your own source</a>! 😱
+Here, <a href="[BiosignalSource] HSM">HSM</a> represents "Hospital de Santa Maria" 🏥, which is the source of where we acquired some of our biosignals! But you can choose from a variety of biosignal sources like other Portuguese hospitals, Bitalino devices, and ScientISST SENSE boards. If your biosignals don't come from one of these sources, you can even <a href="404">create your own source</a>! 😱
 
 #### Way 2: Instantiate a Biosignal from a Database [comming 🔜]
 
@@ -35,7 +35,7 @@ biosignal = ECG(patient_code=101, source=HSM, ('2022-01-01 16:00', '2022-01-01 1
 > This feature will only be available in the future since the Research Database is still being developed.
 
 
-#### Way 3: Instantiate a Biosignal ad-hoc 0️⃣1️⃣ 
+#### Way 3: Instantiate a Biosignal ad-hoc 0️⃣1️⃣
 
 Give a dictionary where the keys are the channel names and the values are the corresponding <a href="[Class] Timeseries">Timeseries</a> objects:
 ```
@@ -43,6 +43,15 @@ biosignal = ECG({"xx": timeseriesXX, "yy": timeseriesYY, ...})
 ```
 
 
+#### Channels Names
+
+Each channel is represented as a Timeseries and needs to be labeled with a str or a standard <a href="[Enum] Body Location">BodyLocation</a>. Hence, for instance, ad-hoc you might do:
+
+```
+biosignal = ECG({BodyLocation.V1: timeseriesXX, BodyLocation.V2: timeseriesYY, ...})
+```
+
+Reading from files or fetching from the database you can also get channel names with standardised body locations.
 
 
 #### More Properties
@@ -60,7 +69,7 @@ If you want your Biosignal objects really to be complete, and have all the assoc
 
 You can only reset the `name` after instantiation. But you can **get** any of the following properties:
 
-* `channel_names` returns a set with the channel labels (in Set[str])
+* `channel_names` returns a set with the channel labels (in Set[str] or Set[<a href="[Enum] Body Location">BodyLocation</a>])
 * `acquisition_location` returns the body location where the biosignal was acquired (in <a href="[Enum] Body Location">BodyLocation</a>)
 * `source` returns the source where the Biosignal was acquired: hospital, device, etc. (in <a href="[Class] BiosignalSource">BiosignalSource</a>)
 * `patient_code` returns the code of the patient whose the biosignal belongs (in int or str)
@@ -106,6 +115,12 @@ Total recording hours: 5142 h
 `biosignal[datetime(2022, 1, 1, 12) : datetime(2022, 1, 2, 13, 30)]` returns the same.
 
 > Raises **Index Error** when the interval given is out of boundaries.
+
+To directly get the <a href="[Class] Timeseries">Timeseries</a> of a channel `xx` from the timepoints `a` to `b`, do double indexing:
+
+```
+x = biosignal['xx'][a:b]
+```
 
 
 ### Operations
