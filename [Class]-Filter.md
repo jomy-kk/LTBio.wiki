@@ -4,7 +4,7 @@ This class allows you to design digital filters! Conventional digital filters ap
 
 Give the following design properties:
 
-* `fresponse`: The frequency response of the filter. Choose one from <a href="">FrequencyResponse</a>: 
+* 📈 `fresponse`: The frequency response of the filter. Choose one from <a href="">FrequencyResponse</a>:
 
   * `FIR` - Finite Impulse Response
   * `BUTTER` - IIR Butterworth
@@ -13,16 +13,16 @@ Give the following design properties:
   * `ELLIP` - IIR Elliptic
   * `BESSEL` - IIR Bessel
 
-* `band_type`: If frequency bands should be passed or rejected. Choose one from <a href="">BandType</a>:
+* 📉 `band_type`: If frequency bands should be passed or rejected. Choose one from <a href="">BandType</a>:
 
   * `LOWPASS` - Low-pass
   * `HIGHPASS` - High-pass
   * `BANDPASS` - Band-pass
   * `BANDSTOP` - Band-stop
 
-* `cutoff`: If `LOWPASS` or `HIGHPASS` are chosen, give 1 frequency cutoff in Hz (in float). If `BANDPASS` or `BANDSTOP` are chosen, give 2 frequency cutoffs in Hz (in a tuple of floats).
+* 🔪 `cutoff`: If `LOWPASS` or `HIGHPASS` are chosen, give 1 frequency cutoff in Hz (in float). If `BANDPASS` or `BANDSTOP` are chosen, give 2 frequency cutoffs in Hz (in a tuple of floats).
 
-* `order`: The filter order (in int), i.e., the number of coefficients of its _H_ function. The more the better the result, but also the worst the computation time.
+* #️⃣ `order`: The filter order (in int), i.e., the number of coefficients of its _H_ function. The more the better the result, but also the worst the computation time.
 
 #### Example of 4th order Lowpass at 15 Hz
 
@@ -48,7 +48,7 @@ You can **get** and **reset** any of the four properties. You may also get the n
 
 ### Apply Filter
 
-To apply a Filter you have designed (e.g. `f1`) to a <a href="[Class] Biosignal">Biosignal</a>, just call `filter` from that Biosignal and give `f1`:
+Let's do it 👩🏽‍💻! To apply a Filter you have designed (e.g. `f1`) to a <a href="[Class] Biosignal">Biosignal</a>, just call `filter` from that Biosignal and give `f1`:
 
 ```
 biosignal.filter(f1)
