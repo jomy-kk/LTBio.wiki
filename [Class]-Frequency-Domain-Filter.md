@@ -54,3 +54,12 @@ It's so easy, let's do it 👩🏽‍💻! To apply a Filter you have designed (
 biosignal.filter(f1)
 ```
 The filter will be applied to every channel of `biosignal` and return 0 in case of success.
+
+### Plot the Frequency Response
+
+To draw a Bode plot of the Filter applied to a Biosignal, use `plot_bode`. Example:
+```
+filter.plot_bode(show=True)
+```
+
+For details about plotting, see the rules of methods <a href="[Methods] plot_{}">plot_{}</a>.
