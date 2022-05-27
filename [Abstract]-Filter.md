@@ -2,7 +2,7 @@ Filter classes allow you to design digital filters! Filters can be very useful t
 
 ### How to instantiate a Filter
 
-Choose one type of filter and instantiate it accordingly:
+Filter is an abstract class, meaning objects cannot be instantiated from it. You need to instantiate one of its **types**:
 
 * Frequency Filter [<a href="[Class] FrequencyFilter">See Class</a>] >> applies an H function in the Fourier domain.
 * Time Filter [<a href="[Class] TimeFilter">See Class</a>] >> applies a convolution operation in the time domain.
