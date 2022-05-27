@@ -147,4 +147,24 @@ x = biosignal['xx'][a:b]
 The method `filter(Filter f)` applies a designed filter `f` to all channels of a biosignal. [See class [Filter](404)]
 
 
+### Plotting
 
+#### Amplitude plot 📉
+
+Use the method `plot` as you wish.
+
+**Example 1** - Plot all channels: `biosignal.plot()`
+
+**Example 2** - Plot only channels `xx` and `zz`: `biosignal['xx','zz'].plot()`
+
+**Example 3** - Plot just a half an hour: `biosignal['2022-05-12 16:00','2022-05-12 16:30'].plot()`
+
+#### Spectrum plot 📈
+
+Use the method `plot_spectrum` as you wish.
+
+**Example 1** - Plot all channels: `biosignal.plot_spectrum()`
+
+**Example 2** - Plot only channels `xx` and `zz`: `biosignal['xx','zz'].plot_spectrum()`
+
+**Example 3** - Plot just a half an hour: `biosignal['2022-05-12 16:00','2022-05-12 16:30'].plot_spectrum()`
