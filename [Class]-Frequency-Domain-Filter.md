@@ -1,4 +1,4 @@
-This class allows you to design digital filters! Conventional digital filters apply changes to the frequency domain of a sequence of samples. They can be very useful to cancel noise and artifacts that come along with the acquisition of your Biosignals.
+This class allows you to design frequency domain filters! Conventional frequency filters can be very useful to cancel noise and artifacts that come along with the acquisition of your Biosignals.
 
 ### How to instantiate a Filter
 
@@ -48,7 +48,7 @@ You can **get** and **reset** any of the four properties. You may also get the n
 
 ### Apply Filter
 
-Let's do it 👩🏽‍💻! To apply a Filter you have designed (e.g. `f1`) to a <a href="[Class] Biosignal">Biosignal</a>, just call `filter` from that Biosignal and give `f1`:
+It's so easy, let's do it 👩🏽‍💻! To apply a Filter you have designed (e.g. `f1`) to a <a href="[Class] Biosignal">Biosignal</a>, just call `filter` from that Biosignal and give `f1`:
 
 ```
 biosignal.filter(f1)
