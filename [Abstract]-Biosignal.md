@@ -153,18 +153,18 @@ The method `filter(Filter f)` applies a designed filter `f` to all channels of a
 
 Use the method `plot` as you wish.
 
-**Example 1** - Plot all channels: `biosignal.plot()`
+_Example 1_ - Plot all channels: `biosignal.plot()`
 
-**Example 2** - Plot only channels `xx` and `zz`: `biosignal['xx','zz'].plot()`
+_Example 2_ - Plot only channels `xx` and `zz`: `biosignal['xx','zz'].plot()`
 
-**Example 3** - Plot just a half an hour: `biosignal['2022-05-12 16:00','2022-05-12 16:30'].plot()`
+_Example 3_ - Plot just a half an hour: `biosignal['2022-05-12 16:00','2022-05-12 16:30'].plot()`
 
 #### Spectrum plot 📈
 
 Use the method `plot_spectrum` as you wish.
 
-**Example 1** - Plot all channels: `biosignal.plot_spectrum()`
+_Example 1_ - Plot all channels: `biosignal.plot_spectrum()`
 
-**Example 2** - Plot only channels `xx` and `zz`: `biosignal['xx','zz'].plot_spectrum()`
+_Example 2_ - Plot only channels `xx` and `zz`: `biosignal['xx','zz'].plot_spectrum()`
 
-**Example 3** - Plot just a half an hour: `biosignal['2022-05-12 16:00','2022-05-12 16:30'].plot_spectrum()`
+_Example 3_ - Plot just a half an hour: `biosignal['2022-05-12 16:00','2022-05-12 16:30'].plot_spectrum()`
