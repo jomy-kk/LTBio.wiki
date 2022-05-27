@@ -27,13 +27,13 @@ Give the following design properties:
 #### Example of 4th order Lowpass at 15 Hz
 
 ```
-filter = Filter(fresponse=FrequencyResponse.ELLIP, band_type=BandType.LOWPASS, cutoff=15, order=4)
+filter = FrequencyFilter(fresponse=FrequencyResponse.ELLIP, band_type=BandType.LOWPASS, cutoff=15, order=4)
 ```
 
 #### Example of 4th order Bandpass between 5 and 30 Hz
 
 ```
-filter = Filter(fresponse=FrequencyResponse.ELLIP, band_type=BandType.BANDPASS, cutoff=(5, 30), order=4)
+filter = FrequencyFilter(fresponse=FrequencyResponse.ELLIP, band_type=BandType.BANDPASS, cutoff=(5, 30), order=4)
 ```
 
 ### Getters and Setters
