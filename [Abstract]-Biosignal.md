@@ -149,6 +149,8 @@ The method `filter(Filter f)` applies a designed filter `f` to all channels of a
 
 ### Plotting
 
+For details about plotting, see the rules of methods <a href="[Methods] plot_{}">plot_{}</a>.
+
 #### Amplitude plot 📉
 
 Use the method `plot` as you wish.
