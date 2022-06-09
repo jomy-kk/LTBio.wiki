@@ -2,7 +2,7 @@
 
 _Tired of np.shape errors and not focusing on your research question?_
 
-_Well, this Framework is about to change your life._
+_Well, this Framework is made for you._
 
 With the goal of abstracting programming technicalities in mind, we have developed a framework to manage all your long-term biosignals and to deal with all the analysis process for you. The days of infinite debugging of data structures are officially over! 🥳
 
