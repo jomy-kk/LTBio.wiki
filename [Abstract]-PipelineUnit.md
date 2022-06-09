@@ -17,7 +17,7 @@ Each of these has its own initializer, so, to instantiate one of them, just foll
 Just call its `apply` method and give what it requires.
 
 ```
-pipeline_unit.apply(x, y)
+pipeline_unit.apply(...)
 ```
 
 The parameters are different depending on the Pipeline Unit, but, usually, they are collections of <a href='[Class] Timeseries'> Timeseries</a>.
