@@ -1,4 +1,4 @@
-A Timeseries is an ordered sequence of samples with some associated properties. A Timeseries can be contiguous or discontiguous in time, i.e., all samples might have been acquired with no interruptions or not. If they were acquired discontiguously, then the samples acquired in each of those time intervals are called [Segments](404). 
+A Timeseries is an ordered sequence of samples with some associated properties. A Timeseries can be contiguous or discontiguous in time, i.e., all samples might have been acquired with no interruptions or not. If they were acquired discontiguously, then the samples acquired in each of those time intervals are called Segments.
 
 Look at the example below with three discontiguous Segments, where there were interruptions in the acquisition:
 
@@ -6,7 +6,7 @@ Look at the example below with three discontiguous Segments, where there were in
 
 ### How to instantiate a Timeseries
 
-Give a list of [Segment](404)(s), specify if they are ordered in time, and the properties enumerated below:
+Give the array(s) of samples, and the properties enumerated below:
 
 * Sampling Frequency (in Hertz, float)
 * Units (in [Unit](https://github.com/jomy-kk/IT-PreEpiSeizures/wiki/%5BClass%5D-Unit)) [optional]
@@ -15,21 +15,16 @@ Give a list of [Segment](404)(s), specify if they are ordered in time, and the p
 #### Example 1: Instantiate a contiguous Timeseries
 
 ```
-ts = Timeseries([segment1, ], sampling_frequency=64.0, units=Unit.V)
+ts = Timeseries([1., 2., 3., ...], initial_datetime=datetime(2022, 6, 6, 19, 0), sampling_frequency=64.0, units=Volt())
 ```
 
 #### Example 2: Instantiate a dicontiguous Timeseries
 
 ```
-ts = Timeseries([segment1, segment2, ], ordered=True, sampling_frequency=64.0, units=Unit.V)
+ts = Timeseries.withDiscontiguousSegments({date1: [1., 2., 3., ...], date2: [7., 8., 9., ...], }, sampling_frequency=64.0, units=Volt())
 ```
 
-If the Segments are not timely ordered, give `ordered=False`:
-```
-ts = Timeseries([segment1, segment2, ], ordered=False, sampling_frequency=64.0, units=Unit.V)
-```
-
-> You don't need to worry about what a Segment is, since it is an internal class of Timeseries. In fact, once you instantiate a Timeseries there's no need to remember about its Segments again. So, in practice, you only need to understand Segments if you are instantiating your own Biosignals and need to provide the Timeseries directly; not when reading Biosignals from files or fetching from a Database. If that is the case, learn [how to instantiate a Segment](404).
+> You don't need to worry about what a Segment is, as long as you declare interruptions in acquisitions by giving the arrays keyed with their correct initial `datetime`.
 
 
 ### Getters and Setters
@@ -81,13 +76,4 @@ To get the number of samples defined in all the domain of the Timeseries, use `l
 `ts1 += ts2` concatenates the beginning of `ts2` to the end of `ts1`, and stores it in `ts1`.
 
 > Raises **Arithemetic Error** when the Timeseries do not have the same sampling frequency or units; or when the `ts1` comes before `ts2` (in time).
-
-### Statistics
-
-You can get some statistics of the timeseries by calling `timeseries1.x`, where 'x' is:
-
-* `n_samples` gets the number of samples;
-* `mean` gets the mean value;
-* `variance` gets the variance value;
-* `standard_deviation` gets the standard deviation.
 
