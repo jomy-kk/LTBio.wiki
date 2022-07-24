@@ -1,16 +1,16 @@
 The LTBio framework is divided into 7 packages to facilitate navigation:
 
-* biosignals
-* clinical
-* processing
-* features
-* ml
-* decision
-* pipeline
+* ❶ biosignals
+* ❷ clinical
+* ❸ processing
+* ❹ features
+* ❺ ml
+* ❻ decision
+* ❼ pipeline
 
 It works just like a grocery store with 7 sections, so you grab whatever you need from each of them to conduct your analysis.
 
-## ❶ biosignals
+# ❶ biosignals
 
 
 ### Timeseries
