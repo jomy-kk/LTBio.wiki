@@ -10,7 +10,7 @@ The LTBio framework is divided into 7 packages to facilitate navigation:
 
 It works just like a grocery store with 7 sections, so you grab whatever you need from each of them to conduct your analysis.
 
-## ⏦ biosignals
+## ❶ biosignals
 
 
 ### Timeseries
