@@ -7,6 +7,7 @@ To train models easily, inclusively within pipelines, you should use an agent fr
 * **[models](#models)**: Generic classes to represent models, their state and actions.
 * **[trainers](#trainers)**: Agents to train and test models.
 * **[predictors](#predictors)**: Agents to make predictions with trained models.
+* **[datasets](#datasets)**: Data wrappers for objects and targets.
 
 # 🖋 Quick Start
 
@@ -82,3 +83,5 @@ pipeline.applyAll(...)
 # .trainers
 
 # .predictors
+
+# .datasets
