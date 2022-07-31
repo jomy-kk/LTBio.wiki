@@ -27,21 +27,38 @@ To instantiate it, simply pass the `design` as argument :
 from líbio.ml.models import SKLearnModel
 model = SkLearnModel(design, name='My first model')
 ```
+### Train and Test
+
+To train the model, you need to provide a `Dataset` containing objects and targets of training. Objects are the inputs to the model and targets are the respective expected outputs. [How to create a Dataset?](#datasets)
+
+Use method `train`, specifying a set of train conditions and a set of results to analyse later:
+```
+from ml.trainers import SupervisedTrainConditions
+from ml.metrics import MeanSquaredError, Accuracy
+conditions1 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.02, test_ratio=0.2, shuffle=False)
+results = model.train(dataset, conditions1, (MeanSquaredError, Accuracy))
+```
+
+Use method `test` to test the model with the last trained parameters, specifying a set of results to analyse later:
+```
+results = model.test(dataset, (MeanSquaredError, Accuracy))
+```
 
 ### TTT: Train, Test and Tune (but faster 💨)
 
-To train it, it is recommended to use the agents provided in subpackage `trainers`. Since this is a supervised model, we will get a `SupervisingTrainer` to train it. And we have to define a set of train conditions under which this agent will train the model, and a set of results we will want to analyse later.
+Using the `train` and `test` methods, as shown above, can be quite repetitive when we are still investigating the best configuration.
+So, it is recommended to use the agents provided in subpackage `trainers`, which repeat this process for us in a variety of conditions and tells us which is best. Plus, they are reusable for further datasets. Since this is a supervised model, we will get a `SupervisingTrainer` to train it. And we have to define a set of train conditions under which this agent will train the model, and a set of results we will want to analyse later.
 ```
 from ml.trainers import SupervisingTrainer, SupervisedTrainConditions
 from ml.metrics import MeanSquaredError, Accuracy
-conditions1 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.02, test_ratio=0.2, shuffle=False)
-conditions2 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.01, test_ratio=0.2, shuffle=True)
+conditions2 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.5, test_size=0.2, shuffle=False)
+conditions3 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.01, test_ratio=0.2, shuffle=True)
 [...]
 trainer = SupervisingTrainer(model, (conditions1, conditions2, conditions3), (MeanSquaredError, Accuracy), name='GBR Trainer')
 ```
 
 To start the training process, since `SupervisingTrainer` objects are pipeline units, simply call `apply` or add it to a pipeline.
-To use `apply` on your own, i.e. without a pipeline, you need to provide a `Dataset` containing objects and targets of training. Objects are the inputs to the model and targets are the respective expected outputs. [How to create a Dataset?](#datasets) 
+To use `apply` on your own, i.e. without a pipeline, you need to create and provide a `Dataset` yourself:
 
 ```
 results = trainer.apply(dataset)
