@@ -1,6 +1,6 @@
 This package offers silent integration with the most popular machine learning Python libraries (SkLearn, PyTorch, ...). The idea is that you design your models as usual, by making use of the structures of these libraries. Once your design is ready, you may instantiate a model with it, using the `MLModel` subclass corresponding to that library. For instance, class `TorchModel` allows you to instantiate a neural network designed with PyTorch modules. This and other model classes are under the subpackage `models`.
 
-To train models easily, inclusively within pipelines, you should use a class from subpackage `trainers`. For instance, `SupervisingTrainer` trains a given model in a supervised way and outputs the train and test results, metrics and plots you specify. Analogously, subpackage `predictors` has classes to make predictions with already trained models.
+To train models easily, inclusively within pipelines, you should use an agent from subpackage `trainers`. For instance, `SupervisingTrainer` trains a given model in a supervised way and outputs the train and test results, metrics and plots you specify. Analogously, subpackage `predictors` has agents to make predictions with already trained models.
 
 **Subpackages Documentation:**
 
