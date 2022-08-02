@@ -95,10 +95,130 @@ pipeline.applyAll(...)
 
 🏁 That's it. You have learnt the general workflow of creating and training models, and later make new predictions on unseen data! Check out the full documentation of each subpackage below.
 
-# .models
+# API Reference 
 
-# .trainers
+## .models
 
-# .predictors
+### SupervisedModel
 
-# .datasets
+Abstract Class, representing models that are trained in a supervised way, i.e., with labelled examples.
+
+_Concrete classes to instantiate:_
+* [SkLearnModel](#sklearnmodel)
+* [TorchModel](#torchmodel)
+
+Being `Class`, any of the above:
+```
+Class(design, name = None)
+```
+
+instantiates a concrete SupervisedModel with the given design.
+
+Parameters:
+        
+* `design` _(Any)_ :
+An object of the respective library that specifies a design/architecture of a model. The type of this object is dependent of the specific subclass. See documentation of subclasses.
+
+* `name` _(str)_:
+A symbolic name for the model. It is mentioned in plots, reports, versioning, etc.
+
+__________
+
+#### Properties
+
+Read and Write:
+
+* `design` _(Any)_:
+The design object in its current state. It is advised not to make any modifications to it, except modifications to the model architecture, as it may result in unpredictable behaviour of the SupervisedModel.
+
+* `name` _(str)_:
+The name of the model, if any.
+
+__________
+
+#### train
+
+```
+train(dataset, conditions, evaluation_metrics = None)
+```
+Starts a training session, as defined by the specific library, and, when done, returns the losses and specified metrics in a results object. The best trained parameters of the session are saved, and labelled with a version number. In fact, the parameters are continuously being re-saved every time the loss reduces. If the session is interrupted by a `KeyboardInterruption`, the decision to save the model as-is is prompted. If a positive answer is given, the trained parameters are saved with the so-far computed values, and the best parameters are overridden.
+
+Parameters:
+
+* `dataset` _([Dataset](#dataset))_: The set of examples to train the model. One example is a pair (object, target).
+* `conditions` _([SupervisedTrainConditions](#supervised-train-conditions))_: The set of conditions in which the training session should be conducted. In this object, at least an optimizer algorithm, a loss function, and a train-test split must be defined.
+* `evaluation_metrics` _(Collection[[EvaluationMetric](#evaluation-metric))]_: The set of metrics to be computed and presented as results. If None is given, only the losses will be returned as results.
+
+Returns: `results` _([SupervisedTrainResults](#supervised-train-results))_, an object containing the train, validation, and test losses; the test predictions; the evaluated values to the metrics and plots specified.
+
+Raises:
+* `AssertionError`: If the given `dataset` does not match the input shape of the model.
+
+__________
+
+#### test
+
+```
+test(dataset, evaluation_metrics = None, version = None)
+```
+Tests the model against the given `dataset`, and returns the loss and specified metrics in a results object. By the default, the model is tested with the best parameters of the last training session. To test with an older version, specify the version number in `version`. (To check version numbers, access the `versions` property.)
+
+Parameters:
+
+* `dataset` _([Dataset](#dataset))_: The set of examples to test the model. One example is a pair (object, target).
+* `evaluation_metrics` _(Collection[[EvaluationMetric](#evaluation-metric))]_: The set of metrics to be computed and presented as results. If None is given, only the loss will be returned as a result.
+* `version` _(int)_: The version of the model, with the trained parameters on which the tests should be conducted.
+
+Returns: `results` _([PredictionResults](#prediction-results))_, an object containing the loss, the predictions, and the evaluated values to the metrics and plots specified.
+
+Raises:
+* `AssertionError`: If the given `dataset` does not match the input shape of the model.
+* `AssertionError`: If the model has never been trained.
+* `ValueError`: If the given `version` number does not exist.
+
+__________
+
+#### load_parameters
+
+```
+load_parameters(parameters)
+```
+Loads the given `parameters` on the model. A new version of the model is created, and the it ready to be tested without training. Use this method with caution, since `parameters` should be in a format the specific model library recognises. It is more advisable to let the model's own version control manage the model parameters. See [set_to_version](#set_to_version).
+
+Parameters:
+
+* `parameters` _(Any)_: The parameters (usually weights and biases) to set the model with.
+
+Returns: `None`
+
+Raises:
+* `Error`: If the given `parameters` do not match the format the specific model required demands. 
+
+__________
+
+#### set_to_version
+
+```
+set_to_version(version)
+```
+Sets the model's parameters (and other state variables) to the `version` specified. (To check version numbers, access the `versions` property.)
+
+Parameters:
+
+* `version` _(int)_: The version number to which to restore the model's parameters.
+
+Returns: `None`
+
+Raises:
+* `ValueError`: If the given `version` number does not exist.
+
+
+## .trainers
+
+### SupervisingTrainer
+
+
+
+## .predictors
+
+## .datasets
