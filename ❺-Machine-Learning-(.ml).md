@@ -120,7 +120,7 @@ Like the previous one, it is instantiated with multiple Biosignals that will ser
 Pairs of (object, target) will be created according to how the Biosignals are segmented. See the color code example in the Figure above. 
 In each pair, the object is a set of segments of the object Biosignals, and the target is the timely correspondent sample of the target Timeseries. Like the other type, if each Biosignal is segmented into _T_ segments, the dataset will contain _T_ examples.
 
-An excellent use case for this type is classification of Biosignals by segments!
+An excellent use case for this type is classification of Biosignals (or extracted features) by segments!
 
 
 # API Reference 
