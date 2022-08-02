@@ -95,6 +95,34 @@ pipeline.applyAll(...)
 
 🏁 That's it. You have learnt the general workflow of creating and training models, and later make new predictions on unseen data! Check out the full documentation of each subpackage below.
 
+# Learn
+
+## Which type of Dataset should I choose?
+
+In most analyses, one will usually have a ML model that receives examples (segments) of Biosignals or features of them and outputs a transformation of them or a classification of them. What happens in the first case - transformation - is that each input example is segment in time and each output is still a segment in time, but with the transformation applied; this case is ensured by the [SegmentToSegmentDataset](#segment-to-segment-dataset). In the second case - classification - to each input segment is attributed some value, which might have some classification meaning or not; this case is ensured by the [SegmentToValueDataset](#segment-to-value-dataset).
+
+**SegmentToSegmentDataset**
+
+![SegmentToSegment Dataset](https://user-images.githubusercontent.com/25588495/182380333-98aa6586-31e3-4ba0-9843-4c2c3c4831ac.png)
+
+It is instantiated with multiple Biosignals, all of their channels summing up to _k_ Timeseries, that will serve as objects. Multiple Biosignals should also be given to serve as targets, and of their channels may or may not sum up to _k_ Timeseries. All object and target Timeseries must have **exactly** the same domain. The order in which the Biosignals are given matters, so take that into consideration when designing the model in which the dataset will be used.
+
+Pairs of (object, target) will be created according to how the Biosignals are segmented. See the color code example in the Figure above. Since they all must have the same domain, all segments are temporally aligned. Moreover, it is not enough the Biosignals are segmented; they must be "equally segmented", i.e., all segments have the same duration. Hence, if each Biosignal is segmented into _T_ segments, the dataset will contain _T_ examples.
+
+An excellent use case for this type is denoising Biosignals with some supervised ML model!
+
+**SegmentToValueDataset**
+
+![SegmentToValue Dataset](https://user-images.githubusercontent.com/25588495/182385487-3a7e844f-e330-475c-8b3a-51b850cf65f1.png)
+
+Like the previous one, it is instantiated with multiple Biosignals that will serve as objects. But only one Timeseries should be given to serve as targets. The object Biosignals must be "equally segmented" with **exactly** the same domain, containing _T_ segments. The target Timeseries must be contiguous, must have the same sampling frequency as the object Biosignals, and must have the **exactly** _T_ samples.
+
+Pairs of (object, target) will be created according to how the Biosignals are segmented. See the color code example in the Figure above. 
+In each pair, the object is a set of segments of the object Biosignals, and the target is the timely correspondent sample of the target Timeseries. Like the other type, if each Biosignal is segmented into _T_ segments, the dataset will contain _T_ examples.
+
+An excellent use case for this type is classification of Biosignals by segments!
+
+
 # API Reference 
 
 ## .models
