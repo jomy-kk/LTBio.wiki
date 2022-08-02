@@ -95,7 +95,7 @@ pipeline.applyAll(...)
 
 🏁 That's it. You have learnt the general workflow of creating and training models, and later make new predictions on unseen data! Check out the full documentation of each subpackage below.
 
-# Learn
+# 👩🏻‍🏫 Learn
 
 ## Which type of Dataset should I choose?
 
@@ -123,7 +123,7 @@ In each pair, the object is a set of segments of the object Biosignals, and the 
 An excellent use case for this type is classification of Biosignals (or extracted features) by segments!
 
 
-# API Reference 
+# 📑 API Reference 
 
 ## .models
 
