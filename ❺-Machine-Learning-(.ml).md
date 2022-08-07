@@ -268,7 +268,68 @@ Raises:
 
 ### SupervisingTrainer
 
+It trains and tests a SupervisedModel, much like a coach trains an athlete. It is a [PipelineUnit](404), so it can be added to a pipeline.
 
+```
+Class(model, train_conditions, evaluation_metrics = None, name = None, save_report_to = None)
+```
+
+instantiates a SupervisingTrainer that trains the given model in the given conditions, and evaluates it with specified metrics.
+
+Parameters:
+        
+* `model` _(SupervisedModel)_ :
+The SupervisedModel object to be trained.
+
+* `train_conditions ` _(Collection[SupervisedTrainConditions])_ :
+The conditions in which the model should be trained. The model is trained in a separate session for each set of conditions.
+
+* `evaluation_metrics ` _(Collection[Metric])_ :
+A collection of non-instantiated metrics. Can be values or plots to evaluate on the test dataset.
+
+* `name` _(str)_:
+A symbolic name for the trainer. It is mentioned in reports, versioning, etc.
+
+* `save_report_to` _(str)_:
+The path in which to save the automatic reports. If none is given, reports are not produced.
+
+__________
+
+#### Properties
+
+Read and Write:
+
+* `name` _(str)_:
+The name of the trainer, if any.
+
+* `train_conditions ` _(Collection[SupervisedTrainConditions])_ :
+The conditions in which the model is being trained.
+
+* `evaluation_metrics ` _(Collection[Metric])_ :
+The metrics with which the model is being evaluated.
+
+* `save_report_to` _(str)_:
+The path in which the automatic reports are being saved, if any.
+
+__________
+
+#### apply
+
+```
+apply(dataset)
+```
+Starts as many train-test cycles as the number of training conditions given. If _n_ SupervisedTrainConditions were given, the trainer will train _n_ different versions of the model. The test results of the best version are returned. The best version is assumed to be the one with lower test loss.
+
+Parameters:
+
+* `dataset` _([Dataset](#dataset))_: The set of examples to train and test the model. One example is a pair (object, target). The examples are split for train and test accordingly to what is in each SupervisedTrainConditions.
+
+Returns: `results` _([PredictionResults](#prediction-results))_, an object containing the test loss, predictions, and the evaluated values to the metrics and plots specified.
+
+Raises:
+* `AssertionError`: If the given `dataset` does not match the input shape of the model.
+
+__________
 
 ## .predictors
 
