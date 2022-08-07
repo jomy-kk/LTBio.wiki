@@ -54,7 +54,7 @@ from ml.metrics import MeanSquaredError, Accuracy
 conditions2 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.5, test_size=0.2, shuffle=False)
 conditions3 = SupervisedTrainConditions(loss='squared_error', learning_rate=0.01, test_ratio=0.2, shuffle=True)
 [...]
-trainer = SupervisingTrainer(model, (conditions1, conditions2, conditions3), (MeanSquaredError, Accuracy), name='GBR Trainer')
+trainer = SupervisingTrainer(model, (conditions1, conditions2, conditions3), (MSE, Accuracy), name='GBR Trainer')
 ```
 
 To start the training process, since `SupervisingTrainer` objects are pipeline units, simply call `apply` or add it to a pipeline.
@@ -70,14 +70,14 @@ pipeline.add(trainer)
 pipeline.applyAll(...)
 ```
 
-Either way, `SupervisingTrainer` agents return a `SupervisedTrainResults` object, and produce a PDF report. From the `results` object you may find every performance metric and plot you specified to be produced.
+Either way, `SupervisingTrainer` agents return a `SupervisedTrainResults` object, and produce a [PDF report](#are-automatic-reports-for-me). From the `results` object you may find every performance metric and plot you specified to be produced.
 
 ### Make Predictions
 
 To make predictions on an already trained model, it is recommended to use a `Predictor` agent. This is an agent that makes predictions on any model. You should pass `model` as argument, as well as the set of results you will want to analyse later:
 ```
 from ml import Predictor
-predictor = Predictor(model, (MeanSquaredError, Accuracy), name='GBR Predictor')
+predictor = Predictor(model, (MSE, Accuracy), name='GBR Predictor')
 ```
 
 To make predictions, since `Predictor` objects are pipeline units, simply call `apply` or add it to a pipeline.
@@ -122,6 +122,24 @@ In each pair, the object is a set of segments of the object Biosignals, and the 
 
 An excellent use case for this type is classification of Biosignals (or extracted features) by segments!
 
+## Are automatic reports for me?
+
+Excellent question. SupervisingTrainer objects automatically generate PDF reports that show the results of each training session. Each training session is a test-validate-test cycle with one of the specified SupervisedTrainConditions. See an example below:
+
+<img width="1006" alt="Screenshot 2022-08-07 at 19 16 08" src="https://user-images.githubusercontent.com/25588495/183305202-357de358-8274-4186-9e7a-2a0310180f93.png">
+
+The report includes a description of the model under evaluation, and, for each session/experiment:
+* The average train (and validation) losses of the last iteration/epoch.
+* The average test loss.
+* The train (and validation) loss over the training iterations/epochs.
+* The value metrics computed on the test set, specified in `evaluation_metrics`.
+* The plot metrics specified in `evaluation_metrics`.
+
+Everything you specified on `evaluation_metrics` is going to be part of the report.
+
+Let's say you applied the trainer with a couple of SupervisedTrainConditions. In that scenario, perhaps a report is more of a formality. But if you instead wanted to compare dozens of SupervisedTrainConditions, a report can be really insightful and organize the results in a clean way. Plus, at the end of the report, the best version is indicated, so you do not have to look for it. The best version is assumed to be the one that yielded the lower test loss.
+
+So, for a SupervisingTrainer to produce reports, pass a path and file name to `save_report_to` on its instantiation. Otherwise, a report will not be produced. It's completely up to you.
 
 # 📑 API Reference 
 
