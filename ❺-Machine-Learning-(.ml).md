@@ -150,8 +150,12 @@ So, for a SupervisingTrainer to produce reports, pass a path and file name to `s
 Abstract Class, representing models that are trained in a supervised way, i.e., with labelled examples.
 
 _Concrete classes to instantiate:_
-* [SkLearnModel](#sklearnmodel)
-* [TorchModel](#torchmodel)
+
+| Class    	                | Provider     	| Designs tested  	|
+|-------------	                |--------------	|---------------	|
+| [SkLearnModel](#sklearnmodel)	| SciKit Learn 	| SVC, GBR      	|
+| [TorchModel](#torchmodel)  	| PyTorch      	| Any nn.Module 	|
+
 
 Being `Class`, any of the above:
 ```
@@ -172,10 +176,29 @@ __________
 
 #### Properties
 
-Read and Write:
+Read-only:
 
 * `design` _(Any)_:
-The design object in its current state. It is advised not to make any modifications to it, except modifications to the model architecture, as it may result in unpredictable behaviour of the SupervisedModel.
+The design object in its current state. It is advised not to make any modifications to it, as it may result in unpredictable behaviour of the SupervisedModel.
+
+* `versions` _(list)_: The history of all the trained versions of the model. Each version corresponds to the parameters (weights, biases, coefficients, ...) that were the product of a training session with some train conditions.
+
+* `current_version` _(int)_:
+The version number the model is currently in. If it has never been set manually, it is the last version. This attribute does not exist if the model has never been trained.
+
+* `is_trained` _(bool)_:
+True if the model has been trained at least once; False otherwise.
+
+* `trained_parameters` _(Any)_:
+The parameter values (weights, biases, coefficients, ...) resulting of the training of the current version. This attribute does not exist if the model has never been trained.
+
+* `non_trainable_parameters` _(Any)_:
+The hyperparameter values of the current version.
+
+* `best_version_results` _(PredictionResults)_:
+The test results of the version with the lower test loss.
+
+Read and Write:
 
 * `name` _(str)_:
 The name of the model, if any.
@@ -221,24 +244,6 @@ Raises:
 * `AssertionError`: If the given `dataset` does not match the input shape of the model.
 * `AssertionError`: If the model has never been trained.
 * `ValueError`: If the given `version` number does not exist.
-
-__________
-
-#### load_parameters
-
-```
-load_parameters(parameters)
-```
-Loads the given `parameters` on the model. A new version of the model is created, and the it ready to be tested without training. Use this method with caution, since `parameters` should be in a format the specific model library recognises. It is more advisable to let the model's own version control manage the model parameters. See [set_to_version](#set_to_version).
-
-Parameters:
-
-* `parameters` _(Any)_: The parameters (usually weights and biases) to set the model with.
-
-Returns: `None`
-
-Raises:
-* `Error`: If the given `parameters` do not match the format the specific model required demands. 
 
 __________
 
