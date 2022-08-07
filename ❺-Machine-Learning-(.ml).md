@@ -329,7 +329,15 @@ Returns: `results` _([PredictionResults](#prediction-results))_, an object conta
 Raises:
 * `AssertionError`: If the given `dataset` does not match the input shape of the model.
 
-__________
+### SupervisedTrainConditions
+
+Collection of values of some conditions to train a SupervisedModel in a specific manner.
+
+```
+SupervisedTrainConditions(loss, optimizer = None, train_size = None, train_ratio = None, test_size = None, test_ratio = None, validation_ratio = None, epochs = None, learning_rate = None, batch_size = None, shuffle = False, epoch_shuffle = False, stop_at_deltaloss = None, patience = None, **hyperparameters)
+```
+
+instantiates such a collection. The only mandatory slots to be filled are the `loss` and an unequivocal test-test split. All others are optional at instantiation, however when given to specific models, these may demand other slots to be filled.
 
 ## .predictors
 
