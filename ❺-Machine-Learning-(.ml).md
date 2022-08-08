@@ -141,6 +141,15 @@ Let's say you applied the trainer with a couple of SupervisedTrainConditions. In
 
 So, for a SupervisingTrainer to produce reports, pass a path and file name to `save_report_to` on its instantiation. Otherwise, a report will not be produced. It's completely up to you.
 
+## What is the difference between parameters, hyperparameters, and train conditions?
+
+**Parameters** of a model are the trainable parameters of its architecture, such as weights, biases, coefficients, etc. When the model is trained, parameters are usually recomputed at each iteration by a solver or an optimizer algorithm. Only this solver/optimizer has control of the values of the model's parameters. You can access their values using the `trained_parameters` method of a model, once it has been trained.
+
+**Hyperparameters** of a model are the non-trainable parameters, whose values are controlled by us. Their values can determine the architecture of the model or the way it is optimized. Examples are which kernel function to use in a SVM, which activation function to use on a neural network layer, etc. You can access their current values using the `non_trainable_parameters` method of a model.
+ 
+**Train conditions** represent the way a training session is conducted. They are properties of the session itself, rather than the model, such as which loss function is used, how the dataset should split between train and test, how many iterations should be computed, the size of batches, etc. You can define a set of train conditions using `SupervisedTrainConditions` objects.
+
+
 # 📑 API Reference 
 
 ## .models
@@ -338,6 +347,55 @@ SupervisedTrainConditions(loss, optimizer = None, train_size = None, train_ratio
 ```
 
 instantiates such a collection. The only mandatory slots to be filled are the `loss` and an unequivocal test-test split. All others are optional at instantiation, however when given to specific models, these may demand other slots to be filled.
+
+#### Parameters & Properties
+
+Read and Write:
+
+* `loss` _(Any)_:
+The loss function that should be used to evaluate the model. Depending on the type of model intended to train, this can be a string or an object. Refer to the documentation of specific models.
+
+* `optimizer` _(Any)_:
+The algorithm to solve the optimization of the model's parameters. Depending on the type of model intended to train, this can be a string or an object. Refer to the documentation of specific models.
+
+* `train_size` _(int)_:
+The number of examples to draw from the dataset to serve as train examples. Must be greater than 0.
+
+* `train_ratio` _(float)_:
+The percentage of examples to draw from the dataset to serve as train examples. Must be between 0 and 1.
+
+* `test_size` _(int)_:
+The number of examples to draw from the dataset to serve as test examples. Must be greater than 0.
+
+* `test_ratio` _(float)_:
+The percentage of examples to draw from the dataset to serve as test examples. Must be between 0 and 1.
+
+* `validation_ratio` _(float)_:
+The percentage of examples to draw from the training dataset to serve as validation examples. Must be between 0 and 1.
+
+* `epochs` _(int)_:
+The maximum number of epochs (or iterations) for which the model should be trained. Must be greater than 0.
+
+* `learning_rate` _(float)_:
+The rate at which the model should learn. Some solvers use this to major the difference on the parameters' values from the previous iteration.
+
+* `batch_size` _(int)_:
+The number of examples to draw to each training batch. If `None` is given, no batch-training is performed.
+
+* `shuffle` _(bool)_:
+When `True` all dataset examples are randomly shuffled, both in train and test cycles.
+
+* `epoch_shuffle` _(bool)_:
+When `True` all examples are randomly shuffled before each training epoch.
+
+* `stop_at_deltaloss` _(float)_:
+When defined, the training will stop before the specified number of `epochs` if the loss difference from two consecutive epochs is less or equal than `stop_at_deltaloss`, i.e., $\Delta loss \le$ `stop_at_deltaloss`.
+
+* `patience` _(int)_:
+When defined, the training will stop after `patience` consecutive epochs with a loss difference lesser or equal than `stop_at_deltaloss`.
+
+* `**hyperparameters`:
+Any hyperparameters to be passed to the model in a training session. Depending on the type of model intended to train, these can be anything that is accepted by it. Refer to the provider's documentation of specific models.
 
 ## .predictors
 
